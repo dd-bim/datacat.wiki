@@ -36,7 +36,7 @@ $ docker-compose up -d
 1. Klonen des Projektes [datacat-editor](https://github.com/dd-bim/datacat-editor) in einen lokalen Ordner
 2. Abhängigkeiten installieren
 ```shell
-$ npm intall
+$ npm install
 ```
 3. package.json muss geändert werden:
    - im abschnitt scripts müssen `start`, `build` und `test` wie folgt geändert werden:
