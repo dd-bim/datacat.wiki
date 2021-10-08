@@ -1,5 +1,5 @@
 
-Damit die beiden Komponenten gegenseitig getestet und gemeinsam weiterentwickelt werden können, lassen sie sich miteinander verbinden. Die folgenden Hinweise helfen bei der Verknüfung währen der Entwicklung. 
+Damit die beiden Komponenten gegenseitig getestet und gemeinsam weiterentwickelt werden können, lassen sie sich miteinander verbinden. Die folgenden Hinweise helfen bei der Verknüpfung währen der Entwicklung. 
 
 empfohlene IDE: Visual Studio Code (VSC)  
 - benötigte Extensions: 
