@@ -1,0 +1,1 @@
+Diese Anleitung bezieht sich auf die Arbeit mit einer lokalen datacat-Instanz zur Entwicklung. Voraussetzung ist das erfolgreiche Durchführen der []()
