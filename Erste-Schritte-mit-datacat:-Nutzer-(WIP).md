@@ -25,3 +25,6 @@ Für Sie als Nutzer ist der Menü-Punkt "**GraphiQL Interface**" nicht von Relev
 Um neue Katalogelemente zu erstellen oder bestehende zu bearbeiten muss eine Verifizierung des Accounts durch einen Admin durchgeführt werden. Wenden Sie sich dafür bitte an **christian.clemen@htw-dresden.de** oder an **robin.seeling2@htw-dresden.de**.
 
 Nach erfolgreicher Verifizierung können über den Knopf in der rechten oberen Ecke neue Katalogelemente erstellt werden. Zudem ist es nun möglich jegliche bestehende Elemente anzupassen sowie zu löschen (**Vorsicht**: Nur eigens erstellte Elemente ohne Abhängigkeiten löschen!)
+
+## Lokales Testen
+Um die Funktionalitäten von datacat lokal testen zu können, bitte den Anweisungen im [Leitfaden zur lokalen Installation von datacat](https://github.com/dd-bim/datacat/wiki/Leitfaden-zur-lokalen-Installation-von-datacat) folgen.
