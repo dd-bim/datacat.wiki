@@ -5,26 +5,31 @@ Um von dem aktuellen Datenbestand eine automatisierte Sicherung (Backup) anzuleg
 1. Verbindung über PuTTY zum Server herstellen
 2. Zum /backup-Verzeichnis navigieren
 ```shell
-cd /
-cd /backup
+$ cd /
+$ cd /backup
 ```
 3. Backup von Datenbank erstellen
 ```shell
-sudo tar cfvz $(date +'%Y-%m-%d-%H-%M-%S')-datact-backup.tar.gz /var/opt/datacat/data.bak/.
+$ sudo tar cfvz $(date +'%Y-%m-%d-%H-%M-%S')-datact-backup.tar.gz /var/opt/datacat/data.bak/.
 ```
 oder (je nach Server)
 ```shell
-sudo tar cfvz $(date +'%Y-%m-%d-%H-%M-%S')-landbim-backup.tar.gz /var/opt/www.landbim.org/data/.
+$ sudo tar cfvz $(date +'%Y-%m-%d-%H-%M-%S')-landbim-backup.tar.gz /var/opt/www.landbim.org/data/.
 ```
 ### Automatisiert
 
+Nützliche Befehle:
+  * Auflistung aller Cronjobs: `$ sudo crontab -l`
+  * Bearbeitung der crontab-Datei: `$ sudo crontab -e`
+  * Löschen eines Cronjobs: `$ sudo crontab -r`
+
 Aktuell auf datacat.org laufende Backups
 ```shell
-3 3 * * * cronic docker run --rm --volumes-from datacatdb -v /backup:/backups ubuntu bash -c 
+$ 3 3 * * * cronic docker run --rm --volumes-from datacatdb -v /backup:/backups ubuntu bash -c 
 "cd /data && tar cfvz /backups/$(date +'\%Y-\%m-\%d-\%H-\%M-\%S')-datact-backup.tar.gz ."
 ```
 ```shell
-3 4 */5 * * cronic docker run --rm --volumes-from rasdb -v /backup:/backups ubuntu bash -c 
+$ 3 4 */5 * * cronic docker run --rm --volumes-from rasdb -v /backup:/backups ubuntu bash -c 
 "cd /data && tar cfvz /backups/$(date +'\%Y-\%m-\%d-\%H-\%M-\%S')-ras-datact-backup.tar.gz ."
 ```
 Erläuterung des Befehls:
@@ -43,3 +48,16 @@ Erläuterung des Befehls:
 * Packen der Inhalte in tar-Paket: ``&& tar cfvz /backups/$(date +'\%Y-\%m-\%d-\%H-\%M-\%S')-datact-backup.tar.gz ."`` 
 
 ## Wiederherstellung
+* Server stoppen um Datenbank sicher zu überschreiben
+```shell
+$ docker stop CONTAINER-ID
+```
+* Backup wird aus tar-Datei geladen (alles wird überschrieben)
+```shell 
+$ docker run --rm --volumes-from db -v ~/backups:/backups ubuntu \
+  bash -c "cd /data && tar xfvz /backups/2021-02-21-14-19-35-datact-backup.tar.gz ."
+```
+* Server Neu starten
+```shell
+$ docker start CONTAINER-ID
+```
