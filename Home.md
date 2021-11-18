@@ -1,4 +1,4 @@
-[Erste Schritte mit datacat: Nutzer (WIP)](https://github.com/dd-bim/datacat/wiki/Erste-Schritte-mit-datacat:-Nutzer-(WIP))
+[Erste Schritte mit datacat: Nutzer](https://github.com/dd-bim/datacat/wiki/Erste-Schritte-mit-datacat:-Nutzer)
 
 [Erste Schritte mit datacat: Admin (WIP)](https://github.com/dd-bim/datacat/wiki/Erste-Schritte-mit-datacat:-Admin-(WIP))
 
@@ -7,3 +7,7 @@
 [Leitfaden zur lokalen Installation von datacat](https://github.com/dd-bim/datacat/wiki/Leitfaden-zur-lokalen-Installation-von-datacat)
 
 [Cronjob: Backups und Wiederherstellung (WIP)](https://github.com/dd-bim/datacat/wiki/Cronjob:-Backups-und-Wiederherstellung)
+
+English instructions:
+
+[First steps with datacat: User](https://github.com/dd-bim/datacat/wiki/First-steps-with-datacat:-user)
