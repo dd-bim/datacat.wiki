@@ -6,7 +6,7 @@
 
 Wenn der Nutzer mit dem angegebenen Usernamen existiert wird er mit seinem zugehörigen Status angezeigt.
 
-``
+```shell
 {
     findAccounts(input: {query: "username"}) {
         nodes {
@@ -15,13 +15,13 @@ Wenn der Nutzer mit dem angegebenen Usernamen existiert wird er mit seinem zugeh
         }
     }
 }
-``
+```
 
 ### Nutzer-Rolle vergeben
 
 Durch Setzen des Status auf "Verfified" wird dem Nutzer die Rolle "USER" zugewiesen.
 
-``
+```shell
 mutation {
   updateAccountStatus(input: {
     username: "test"
@@ -31,33 +31,77 @@ mutation {
     status
   }
 }
-``
+```
 ### Nutzer sperren
 
 Durch eine Sperrung kann der Nutzer sich nicht mehr einloggen und nicht den Katalog bearbeiten.
 
-``mutation {
+```shell
+mutation {
   lockAccount(username: "username") {
     username
     locked
   }
-}``
+}
+```
 
 ### Nutzer entsperren
 
-``mutation {
+```shell
+mutation {
   unlockAccount(username: "username") {
     username
     locked
   }
-}``
+}
+```
 
 ### Nutzer löschen
 
 Diese Aktion ist **nicht** rückgängig zu machen!
 
-``mutation {
+```shell
+mutation {
   deleteAccount(username: "username") {
     username
   }
-}``
+}
+```
+
+## Datenbank-Abfragen
+### Hierarchie
+Gibt alle Elemente der Datenbank wieder. Filterung nach Element-Typ möglich.
+```shell
+{
+    hierarchy(input: {rootNodeFilter: {idNotIn: ""}}) {
+        nodes {
+          	name
+          	createdBy
+          	created
+           	lastModified
+          	recordType
+          	description
+          	__typename
+        }
+    }
+}
+```
+
+### Klassen-Abfrage
+Abfrage einer Klasse über ID.
+```shell
+{
+    findSubjects(input: {idIn: "14592ed2-2008-4eab-9dee-2c592cc72df0"}) {
+        nodes {
+          	id
+          	name
+          	createdBy
+          	created
+           	lastModified
+          	recordType
+          	description
+          	__typename
+        }
+    }
+}
+```
