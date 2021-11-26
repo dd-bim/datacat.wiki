@@ -8,7 +8,7 @@ Für die Installation wird folgendes benötigt:
 
 ## Installation
 Eingerahmte Befehle mit einem $ sind in der cmd auszuführen (Ausführung ohne das $)
-1. Ordner anlegen in welchem datacat gespeichert werden soll
+1. Ordner anlegen in welchem datacat-Installationsdateien gespeichert werden sollen
 2. Docker Desktop starten
 3. cmd (Eingabeaufforderung) über Windows-Suchleiste öffnen
 4. Zu erstelltem Ordner navigieren:
@@ -21,7 +21,7 @@ Wenn Befehl nicht funktioniert: vorher einmal E: (Laufwerkbezeichnung, E als Bei
 ```shell
 $ git clone https://github.com/dd-bim/datacat-stack.git
 ```
-6. Navigation in Unterverzeichnis
+6. Navigation ins Unterverzeichnis
 ```shell
 $ cd datacat-stack
 ```
@@ -129,7 +129,8 @@ zu
 $ npm start
 ```
   
-Der Login ist durch die Verbindung zur API nun funktionstüchtig, sodass man auf alle Seiten des Editors gelangt (Logindaten siehe `docker-compose.yml` der API). Der Editor kann nun währen der Laufzeit verändert werden. Durch Speichern der Änderungen wird der Editor im Browser aktualisiert.
+Der Login ist durch die Verbindung zur API nun funktionstüchtig, sodass man auf alle Seiten des Editors Zugriff hat. Der Login erfolgt über den Nutzernamen "admin" und dem Passwort "s3cret" (kann in der `docker-compose.yml`-Datei der API angepasst werden). 
+Der Editor kann nun währen der Laufzeit verändert werden. Durch Speichern der Änderungen wird der Editor im Browser aktualisiert. Für Anzeige von Änderungen an der API muss der Docker-Container neu gestartet werden.
 
 **mögliche Probleme beim Einrichten des Projektes:**
 - npm not found -> Node.js nicht installiert
