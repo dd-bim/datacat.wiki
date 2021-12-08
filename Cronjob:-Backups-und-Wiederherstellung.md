@@ -2,7 +2,7 @@ Um von dem aktuellen Datenbestand eine automatisierte Sicherung (Backup) anzuleg
 
 ## Backup
 ### Einmalig
-1. Verbindung über PuTTY zum Server herstellen
+1. Verbindung über SSH (In Windows: PuTTY) zum Server herstellen
 2. Zum /backup-Verzeichnis navigieren
 ```shell
 $ cd /
