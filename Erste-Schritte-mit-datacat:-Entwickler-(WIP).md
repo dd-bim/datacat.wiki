@@ -69,16 +69,16 @@ Weitere GraphiQL-Befehle befinden sich innerhalb der "Docs" welche rechts oberha
 ````
 mutation {
   createCatalogEntry(input: {
-    catalogEntryType: ExternalDocument
+    catalogEntryType: Subject
     properties: {
       id: 1234
       version: {
         versionId: "1.0" 
-        versionDate: "12.10.2021"
+        versionDate: "13.12.2021"
       }
       names: {
         id: 123
-        languageTag: 1
+        languageTag: "de"
         value: "Neue Klasse"
       }
     }
