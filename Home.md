@@ -6,6 +6,8 @@
 
 [Leitfaden zur lokalen Installation von datacat](https://github.com/dd-bim/datacat/wiki/Leitfaden-zur-lokalen-Installation-von-datacat)
 
+[Datenaustausch zwischen datacat-Instanzen](https://github.com/dd-bim/datacat/wiki/Datenaustausch-zwischen-datacat-Instanzen)
+
 [Cronjob: Backups und Wiederherstellung](https://github.com/dd-bim/datacat/wiki/Cronjob:-Backups-und-Wiederherstellung)
 
 English instructions:
