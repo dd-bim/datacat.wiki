@@ -6,10 +6,12 @@
 
 [Leitfaden zur lokalen Installation von datacat](https://github.com/dd-bim/datacat/wiki/Leitfaden-zur-lokalen-Installation-von-datacat)
 
-[Cronjob: Backups und Wiederherstellung (WIP)](https://github.com/dd-bim/datacat/wiki/Cronjob:-Backups-und-Wiederherstellung)
+[Cronjob: Backups und Wiederherstellung](https://github.com/dd-bim/datacat/wiki/Cronjob:-Backups-und-Wiederherstellung)
 
 English instructions:
 
 [First steps with datacat: User](https://github.com/dd-bim/datacat/wiki/First-steps-with-datacat:-user)
 
 [Guide to the local installation of datacat](https://github.com/dd-bim/datacat/wiki/Guide-to-the-local-installation-of-datacat)
+
+[Cronjob: Backups and recovery](https://github.com/dd-bim/datacat/wiki/Cronjob:-Backups-and-recovery)
