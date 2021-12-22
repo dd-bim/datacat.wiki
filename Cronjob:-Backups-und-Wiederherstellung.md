@@ -1,4 +1,4 @@
-Um von dem aktuellen Datenbestand eine automatisierte Sicherung (Backup) anzulegen, wird ein Cronjob verwendet. In diesem werden die Inhalte des /data-Orderns der Datenbank hinterlegt. Bei Bedarf kann so der entsprechende Datenbestand wieder hergestellt werden.
+Um von dem aktuellen Datenbestand eine Sicherung (Backup) anzulegen, kann ein Cronjob-Befehl verwendet werden. Mit dessen Hilfe werden die Inhalte des /data-Ordners der Datenbank in ein neues Verzeichnis gespeichert. Diese Speicherung kann einmalig oder mittels eines 'crontab' auch automatisiert durchgeführt werden. Bei Bedarf kann die gewünschte Sicherungskopie wieder hergestellt werden.
 
 ## Backup
 ### Einmalig
