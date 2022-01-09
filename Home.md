@@ -1,6 +1,6 @@
 [Erste Schritte mit datacat: Nutzer](https://github.com/dd-bim/datacat/wiki/Erste-Schritte-mit-datacat:-Nutzer)
 
-[Erste Schritte mit datacat: Admin (WIP)](https://github.com/dd-bim/datacat/wiki/Erste-Schritte-mit-datacat:-Admin-(WIP))
+[Erste Schritte mit datacat: Admin](https://github.com/dd-bim/datacat/wiki/Erste-Schritte-mit-datacat:-Admin)
 
 [Erste Schritte mit datacat: Entwickler (WIP)](https://github.com/dd-bim/datacat/wiki/Erste-Schritte-mit-datacat:-Entwickler-(WIP))
 
