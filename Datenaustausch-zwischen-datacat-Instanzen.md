@@ -59,11 +59,11 @@ ersetzt werden.
 
 Damit der Datenbestand übernommen wird, muss der Docker-Container 'datacat' über das docker-Interface gelöscht werden. Über die Konsole kann, wenn man sich im Backend-Verzeichnis befindet, über 
 ``` shell
-docker-copmpose up -d
+docker-compose up -d
 ```
 der Container anschließend neu gestartet werden. Nach kurzer Ladezeit sollte nun über das Front-End via 'localhost:3000' der geladene Datenbestand sichtbar sein.
 
-# Laden des serverseitigen Datenbestandes
+# Laden des serverseitigen Datenbestandes (datacat.org)
 
 1. Datenbestand herunterladen
 
@@ -118,6 +118,6 @@ Um den Datenbestand laden zu können, ist es **zwingend** notwendig die Zugangsd
 
 Damit der Datenbestand übernommen wird, muss der Docker-Container 'datacat' über das docker-Interface gelöscht werden. Über die Konsole kann, wenn man sich im Backend-Verzeichnis befindet, über 
 ``` shell
-docker-copmpose up -d
+docker-compose up -d
 ```
 der Container anschließend neu gestartet werden. Nach kurzer Ladezeit sollte nun über das Front-End via 'localhost:3000' der geladene Datenbestand sichtbar sein.
