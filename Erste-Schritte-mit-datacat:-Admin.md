@@ -69,6 +69,7 @@ mutation {
 ```
 
 ## Datenbank-Abfragen
+Im Folgenden sind einige Beispiele abgebildet. Die vollständige Liste an Abfragen kann den "docs" (rechte obere Ecke) entnommen werden.
 ### Hierarchie
 Gibt alle Elemente der Datenbank wieder. Filterung nach Element-Typ möglich.
 ```shell
@@ -103,5 +104,21 @@ Abfrage einer Klasse über ID.
           	__typename
         }
     }
+}
+```
+
+### Prüfroutinen
+Abfrage von fehlerhaften Katalogelementen. Prüfroutinen beginnen immer mit dem Präfix "find". Hier: Ausgabe aller Merkmale die weder einer Merkmalsgruppe oder einer Klasse zugeordnet sind.
+```shell
+{
+  FindPropWithoutSubjectOrPropGroup(input: {rootNodeFilter: {}}) {
+    nodes {
+      __typename
+      name
+      description
+      createdBy
+      recordType
+    }
+  }
 }
 ```
