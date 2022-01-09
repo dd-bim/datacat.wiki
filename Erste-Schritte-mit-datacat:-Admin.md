@@ -1,6 +1,6 @@
 ## Nutzerverwaltung
 
-Über das Hamburger-Menu kann auf das "**GraphiQL Interface**" zugegriffen werden. In diesem können im linken Feld Anfragen an die GraphQL-Datenbank übermittelt werden. Im rechten Fenster wird die entsprechende Antwort der Datenbank angezeigt.
+Über das Hamburger-Menu in der linken oberen Ecke kann auf das "**GraphiQL Interface**" zugegriffen werden. Über die Eingabeoberfläche auf der linken Seite können Anfragen an die GraphQL-Datenbank übermittelt werden. Im rechten Fenster wird die entsprechende Antwort der Datenbank angezeigt.
 
 ### Nutzer finden
 
