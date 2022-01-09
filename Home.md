@@ -14,6 +14,8 @@ English instructions:
 
 [First steps with datacat: User](https://github.com/dd-bim/datacat/wiki/First-steps-with-datacat:-user)
 
+[First steps with datacat: Admin](https://github.com/dd-bim/datacat/wiki/First-steps-with-datacat:-Admin)
+
 [Guide to the local installation of datacat](https://github.com/dd-bim/datacat/wiki/Guide-to-the-local-installation-of-datacat)
 
 [Data exchange between datacat instances](https://github.com/dd-bim/datacat/wiki/Data-exchange-between-datacat-instances)
