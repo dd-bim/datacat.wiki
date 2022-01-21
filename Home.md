@@ -2,7 +2,7 @@
 
 [Erste Schritte mit datacat: Admin](https://github.com/dd-bim/datacat/wiki/Erste-Schritte-mit-datacat:-Admin)
 
-[Erste Schritte mit datacat: Entwickler (WIP)](https://github.com/dd-bim/datacat/wiki/Erste-Schritte-mit-datacat:-Entwickler-(WIP))
+[Erste Schritte mit datacat: Entwickler](https://github.com/dd-bim/datacat/wiki/Erste-Schritte-mit-datacat:-Entwickler)
 
 [Leitfaden zur lokalen Installation von datacat](https://github.com/dd-bim/datacat/wiki/Leitfaden-zur-lokalen-Installation-von-datacat)
 
@@ -15,6 +15,8 @@ English instructions:
 [First steps with datacat: User](https://github.com/dd-bim/datacat/wiki/First-steps-with-datacat:-user)
 
 [First steps with datacat: Admin](https://github.com/dd-bim/datacat/wiki/First-steps-with-datacat:-Admin)
+
+[First steps with datacat: Developers](https://github.com/dd-bim/datacat/wiki/First-steps-with-datacat:-Developers)
 
 [Guide to the local installation of datacat](https://github.com/dd-bim/datacat/wiki/Guide-to-the-local-installation-of-datacat)
 
