@@ -4,7 +4,7 @@
 
 **Beispiel: Abfrage von Klassen**
 
-Ausgabe sind alle Klassen mit dem Namen "Beleuchtung" inklusive ihrer in "nodes {}" angegebenen Parameter.
+Die Ausgabe umfasst alle Klassen mit dem Namen "Beleuchtung" inklusive ihrer in _nodes {}_ angegebenen Parameter.
 
 ````
 {
@@ -19,7 +19,7 @@ Ausgabe sind alle Klassen mit dem Namen "Beleuchtung" inklusive ihrer in "nodes 
 
 **Beispiel: Abfrage von Größen**
 
-Wenn der Abfrage kein Wert im "query"-Parameter übergeben wird, werden alle Katalogelemente des Typs "Größe", inklusive der in "nodes {}" angegebenen Parameter, ausgegeben. 
+Wenn der Abfrage kein Wert im _query_-Parameter übergeben wird, werden alle Katalogelemente des Typs _Größe_, inklusive der in _nodes {}_ angegebenen Parameter, ausgegeben. 
 
 ````
 {
@@ -34,7 +34,7 @@ Wenn der Abfrage kein Wert im "query"-Parameter übergeben wird, werden alle Kat
 
 **Beispiel: Abfrage der Hierarchie**
 
-Ausgabe der gesamten Hierarchie möglich. Filterung nach ID, Schlagworten oder Knoten-Typ möglich.
+Ausgabe der gesamten Hierarchie möglich. Filterung nach ID, Schlagworten oder Knoten-Typ durchführbar.
 ````
 {
     hierarchy(input: {rootNodeFilter: {catalogEntryTypeIn: Subject}}) {
@@ -79,14 +79,11 @@ Bei diesen Abfragen sind folgende Parameter (nodes) möglich:
 | recordType  | Knoten-Typ |
 | __typename  | Knoten-Typ (nach ISO 12006-3) |
 
-
-Weitere GraphiQL-Befehle befinden sich innerhalb der "Docs" welche rechts oberhalb des Ausgabefensters des GraphiQL Interfaces zu finden sind!
-
 ***
 
 ### Einfügen
 
-**Erstellen einer neuen Klasse** (XtdSubject)
+**Erstellen einer neuen Klasse**
 
 ````
 mutation {
@@ -111,7 +108,7 @@ mutation {
 }
 ````
 
-Weitere GraphiQL-Befehle befinden sich innerhalb der "Docs" welche rechts oberhalb des Ausgabefensters des GraphiQL Interfaces zu finden sind!
+Weitere GraphiQL-Befehle befinden sich innerhalb der _Docs_ welche rechts oberhalb des Ausgabefensters des GraphiQL Interfaces zu finden sind!
 
 ***
 
@@ -132,12 +129,12 @@ mutation {
 }
 ````
 
-Weitere GraphiQL-Befehle befinden sich innerhalb der "Docs" welche rechts oberhalb des Ausgabefensters des GraphiQL Interfaces zu finden sind!
+Weitere GraphiQL-Befehle befinden sich innerhalb der _Docs_ welche rechts oberhalb des Ausgabefensters des GraphiQL Interfaces zu finden sind!
 
 ### Prüfroutinen
 (noch nicht implementiert)
 
-Um die Katalogkonsistenz zu gewährleisten, sind über den Reiter "Prüfen" im Menü die Prüfroutinen abrufbar. Die umfassen die folgenden Abfragen:
+Um die Katalogkonsistenz zu gewährleisten, sind über den Reiter _Prüfen_ im Menü die Prüfroutinen abrufbar. Die umfassen die folgenden Abfragen:
 
 | Abfrage  | Überprüfung auf |
 | ------------- | ------------- |
