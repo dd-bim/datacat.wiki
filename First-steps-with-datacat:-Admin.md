@@ -69,8 +69,10 @@ mutation {
 ```
 
 ## Database queries
-Some examples are shown below. The complete list of queries can be found in the "docs" (upper right corner).
+
+Some examples are shown below. The complete list of queries can be found in the "docs" (upper right corner) or [here](https://github.com/dd-bim/datacat/wiki/First-steps-with-datacat:-Developers#queries).
 ### Hierarchy
+
 Returns all elements of the database. Filtering by element type is possible.
 ```shell
 {
@@ -82,7 +84,6 @@ Returns all elements of the database. Filtering by element type is possible.
            	lastModified
           	recordType
           	description
-          	__type_name
         }
     }
 }
@@ -101,19 +102,17 @@ Query a class by ID.
            	lastModified
           	recordType
           	description
-          	__type_name
         }
     }
 }
 ```
 
 ### Check routines
-Query faulty catalog elements. Check routines always start with the "find" prefix. Here: Output of all Properties that are neither assigned to a Property group nor to a class.
+Query faulty catalog elements. Check routines always start with the "Find" prefix. Here: Output of all Properties that are neither assigned to a Property group nor to a class. For more info click [here](https://github.com/dd-bim/datacat/wiki/First-steps-with-datacat:-Developers#check-routines).
 ```shell
 {
   FindPropWithoutSubjectOrPropGroup(input: {rootNodeFilter: {}}) {
     nodes {
-      __type_name
       name
       description
       createdBy
