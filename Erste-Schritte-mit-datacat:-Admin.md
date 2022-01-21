@@ -4,7 +4,7 @@
 
 ### Nutzer finden
 
-Wenn der Nutzer mit dem angegebenen Usernamen existiert wird er mit seinem zugehörigen Status angezeigt.
+Sofern der Nutzer mit dem angegebenen Usernamen existiert wird er mit seinem zugehörigen Parametern angezeigt. Wenn alle Nutzer ausgegeben werden sollen, muss dem "query"-Parameter ein leerer String übergeben werden.
 
 ```shell
 {
@@ -12,6 +12,11 @@ Wenn der Nutzer mit dem angegebenen Usernamen existiert wird er mit seinem zugeh
         nodes {
             username
             status
+            created
+            locked
+            expired
+            emailConfirmed
+            credentialsExpired
         }
     }
 }
