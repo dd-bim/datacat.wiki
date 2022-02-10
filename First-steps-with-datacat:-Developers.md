@@ -16,17 +16,68 @@ The output includes all classes named "Lighting" including their parameters spec
 }
 ````
 
-**Example: Query sizes**
-If no value is passed to the query in the _query_ parameter, all catalog elements of type _size_, including the parameters specified in _nodes {}_, are output. 
+**Example: Query classes and the groups they are assigned to**.
+
+The output includes all classes with the name "classname" including their parameters specified in _nodes_ as well as the parent groups and their parameters specified in _nodes {}_.
 
 ````
 {
-    findMeasures(input: {query: ""}) {
+    findSubjects(input: {query: "classname"}) {
         nodes {
             name
-            createdBy
+            collectedBy {
+                nodes {
+                    relatingCollection {
+                        name
+		    }
+                }
+            }
         }
     }
+}
+````
+
+**Example: Query linked reference documents**.
+
+If no value is passed to the query in the _query_ parameter, all catalog elements of the corresponding type, including the parameters specified in _nodes {}_, are output. The _documentedBy_ parameter is used to output the linked reference document, if available.
+
+````
+{
+	findSubjects(input: {query:""}) {
+		nodes {
+			name
+			documentedBy {
+				nodes {
+					relatingDocument {
+						name
+						id
+					}
+				}
+			}
+		}
+	}
+}
+````
+
+**Example: Query units of a measure**.
+
+The output includes all units of measurement including their parameters specified in _nodes_, as well as the measures to which the unit of measurement is assigned.
+
+````
+{
+	findUnits(input: {query:""}) {
+		nodes {
+			name
+			assignedTo {
+				nodes {
+					relatingMeasure {
+						name
+						id
+					}
+				}
+			}
+		}
+	}
 }
 ````
 
@@ -76,6 +127,18 @@ The following parameters (nodes) are possible with these queries:
 | versionDate | Date of version |
 | recordType | Node type |
 | __typename | Node type (according to ISO 12006-3) |
+
+The following advanced filter criteria are possible for these queries: (For application: see above examples)
+| criterion | parameter | return |
+| ------------- | ------------- | ------------- |
+| assignedTo | relatedMeasure | values with their related measure |
+| assignedTo | relatingMeasure | unit of measurement with their related measure |
+| assignedTo | relatingProperty | measure associated with a property |
+| assignedCollections | relatedCollections | child entities of type XtdCollection (property group) |
+| assignedProperties | relatedProperties | child entities of type XtdProperty (property) |
+| collectedBy | relatingCollection | parent entities |
+| documentedBy | relatingDocument | related reference documents to queried entity|
+| documents | relatedThings | related entities to queried reference document |
 
 ***
 
@@ -136,25 +199,26 @@ To ensure catalog consistency, the check routines are available via the _Check_ 
 
 | Query | Check for |
 | ------------- | ------------- |
-| FindBagWithoutGroupOrSubject | Subject models without associated group or class |
-| FindSubjectWithoutProp | Classes without associated features or feature groups |
-| FindPropGroupWithoutProp | Feature groups without associated features |
-| FindPropWithoutSubjectOrPropGroup | Characteristics without associated classes or characteristic group |
-| FindMeasureWithoutProp | Measures without Characteristic |
-| FindUnitWithoutMeasure | Units without Size |
-| FindValueWithoutMeasure | Values without Units |
-| FindMultipleIDs | ID Duplicates |
-| FindMultipleNames | Name Duplicates |
-| FindMissingDescription | Missing Description |
-| FindMissingEnglishDescription | Missing English Description |
-| FindMissingEnglishName | Missing English Name |
+| findModelWithoutGroup | models without associated group |
+| findGroupWithoutSubject | group without associated class |
+| findSubjectWithoutProp | classes without associated properties or property groups |
+| findPropGroupWithoutProp | property groups without associated properties |
+| findPropWithoutSubjectOrPropGroup | properties without associated classes or property group |
+| findMeasureWithoutProp | measures without associated property |
+| findUnitWithoutMeasure | units without associated measure |
+| findValueWithoutMeasure | values without associated measure |
+| findMultipleIDs | ID duplicates |
+| findMultipleNames | name duplicates |
+| findMissingDescription | missing description |
+| findMissingEnglishDescription | missing english description |
+| findMissingEnglishName | missing english name |
 
-**Example: FindMultipleNames**
+**Example: findMultipleNames**
 
 The parameters for the output can be found in the table in the upper paragraph _Queries_.
 ````
 {
-    FindMultipleNames(input: {rootNodeFilter: {}}) {
+    findMultipleNames(input: {nodeTypeFilter: {}}) {
         nodes {
           	name
           	id
