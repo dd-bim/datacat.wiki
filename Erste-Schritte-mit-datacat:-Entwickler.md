@@ -4,7 +4,7 @@
 
 **Beispiel: Abfrage von Klassen**
 
-Die Ausgabe umfasst alle Klassen mit dem Namen "Beleuchtung" inklusive ihrer in _nodes {}_ angegebenen Parameter.
+Die Ausgabe umfasst alle Klassen mit dem Namen "Beleuchtung" inklusive ihrer in _nodes_ angegebenen Parameter.
 
 ````
 {
@@ -17,18 +17,68 @@ Die Ausgabe umfasst alle Klassen mit dem Namen "Beleuchtung" inklusive ihrer in 
 }
 ````
 
-**Beispiel: Abfrage von Größen**
+**Beispiel: Abfrage von Klassen und den Gruppen denen sie zugeordnet sind**
 
-Wenn der Abfrage kein Wert im _query_-Parameter übergeben wird, werden alle Katalogelemente des Typs _Größe_, inklusive der in _nodes {}_ angegebenen Parameter, ausgegeben. 
+Die Ausgabe umfasst alle Klassen mit dem Namen "Klassenname" inklusive ihrer in _nodes_ angegebenen Parameter sowie der übergeordneten Gruppen und deren in _nodes {}_ angegebenen Parameter.
 
 ````
 {
-    findMeasures(input: {query: ""}) {
+    findSubjects(input: {query:"Klassenname"}) {
         nodes {
             name
-            createdBy
+            collectedBy {
+                nodes {
+                    relatingCollection {
+                        name
+		    }
+                }
+            }
         }
     }
+}
+````
+
+**Beispiel: Abfrage von verknüpften Referenzdokumenten**
+
+Wenn der Abfrage kein Wert im _query_-Parameter übergeben wird, werden alle Katalogelemente des entsprechenden Typs, inklusive der in _nodes {}_ angegebenen Parameter, ausgegeben. Über den _documentedBy_-Parameter wird, sofern vorhanden, das verknüpfte Referenzdokument mit ausgegeben.
+
+````
+{
+	findSubjects(input: {query:""}) {
+		nodes {
+			name
+			documentedBy {
+				nodes {
+					relatingDocument {
+						name
+						id
+					}
+				}
+			}
+		}
+	}
+}
+````
+
+**Beispiel: Abfrage von Einheiten einer Größe**
+
+Die Ausgabe umfasst alle Maßeinheiten inklusive ihrer in _nodes_ angegebenen Parameter, sowie die Größen, denen die Maßeinheit zugewiesen ist.
+
+````
+{
+	findUnits(input: {query:""}) {
+		nodes {
+			name
+			assignedTo {
+				nodes {
+					relatingMeasure {
+						name
+						id
+					}
+				}
+			}
+		}
+	}
 }
 ````
 
@@ -68,7 +118,7 @@ Bei diesen Abfragen sind folgende Parameter (nodes) möglich:
 | id  | Eindeutige ID des Knoten  |
 | name  | Name des Knoten |
 | description | Beschreibung des Knoten |
-| tags {name, id} | Schlageworte des Knoten (hier: name und ID des Schlagwortes) |
+| tags {name, id} | Schlagworte des Knoten (hier: name und ID des Schlagwortes) |
 | names {language(displayLanguage)} | Verfügbare Sprachen des Knoten |
 | created | Erstellungsdatum |
 | createdBy | Name des Erstellers |
@@ -78,6 +128,18 @@ Bei diesen Abfragen sind folgende Parameter (nodes) möglich:
 | versionDate  | Datum der Version |
 | recordType  | Knoten-Typ |
 | __typename  | Knoten-Typ (nach ISO 12006-3) |
+
+Bei diesen Abfragen sind folgende weiterführende Filterkriterien möglich: (Für Anwendung: siehe obige Beispiele)
+| Kriterium | Parameter  | Rückgabe |
+| ------------- | ------------- | ------------- |
+| assignedTo | relatedMeasure | Einem Wert zugehörige Größe |
+| assignedTo | relatingMeasure | Einer Maßeinheit zugehörige Größe |
+| assignedTo | relatingProperty | Einer Größe übergeordnetes Merkmal |
+| assignedCollections | relatedCollections | Untergeordnete Entitäten des Typs XtdCollection (Merkmalsgruppe) |
+| assignedProperties | relatedProperties | Untergeordnete Entitäten des Typs XtdProperty (Merkmal) |
+| collectedBy | relatingCollection | Übergeordnete Entitäten |
+| documentedBy | relatingDocument | Verknüpfte Referenzdokumente zu gesuchter Entität |
+| documents | relatedThings | Verknüpfungen mit gesuchtem Referenzdokument |
 
 ***
 
@@ -138,25 +200,26 @@ Um die Katalogkonsistenz zu gewährleisten, sind über den Reiter _Prüfen_ im M
 
 | Abfrage  | Überprüfung auf |
 | ------------- | ------------- |
-| FindBagWithoutGroupOrSubject  | Fachmodelle ohne zugehörige Gruppe oder Klasse  |
-| FindSubjectWithoutProp  | Klassen ohne zugehörige Merkmale oder Merkmalsgruppen |
-| FindPropGroupWithoutProp | Merkmalsgruppen ohne zugehörige Merkmale |
-| FindPropWithoutSubjectOrPropGroup | Merkmale ohne zugehörige Klassen oder Merkmalsgruppe |
-| FindMeasureWithoutProp | Größen ohne Merkmal |
-| FindUnitWithoutMeasure | Einheiten ohne Größe |
-| FindValueWithoutMeasure | Werte ohne Einheiten |
-| FindMultipleIDs | ID-Duplikate |
-| FindMultipleNames | Namens-Duplikate |
-| FindMissingDescription | Fehlende Beschreibung |
-| FindMissingEnglishDescription | Fehelende englische Beschreibung |
-| FindMissingEnglishName | Fehelender englischer Name |
+| findModelWithoutGroup | Fachmodelle ohne zugehörige Gruppe |
+| findGroupWithoutSubject | Gruppe ohne zugehörige Klasse  |
+| findSubjectWithoutProp | Klassen ohne zugehörige Merkmale oder Merkmalsgruppen |
+| findPropGroupWithoutProp | Merkmalsgruppen ohne zugehörige Merkmale |
+| findPropWithoutSubjectOrPropGroup | Merkmale ohne zugehörige Klassen oder Merkmalsgruppe |
+| findMeasureWithoutProp | Größen ohne zugehörige Merkmale |
+| findUnitWithoutMeasure | Einheiten ohne zugehörige Größe |
+| findValueWithoutMeasure | Werte ohne zugehörige Einheiten |
+| findMultipleIDs | ID-Duplikate |
+| findMultipleNames | Namens-Duplikate |
+| findMissingDescription | Fehlende Beschreibung |
+| findMissingEnglishDescription | Fehelende englische Beschreibung |
+| findMissingEnglishName | Fehelender englischer Name |
 
-**Beispiel: FindMultipleNames**
+**Beispiel: findMultipleNames**
 
 Die Parameter für die Ausgabe sind der Tabelle im oberen Absatz _Abfragen_ zu entnehmen.
 ````
 {
-    FindMultipleNames(input: {rootNodeFilter: {}}) {
+    findMultipleNames(input: {nodeTypeFilter: {}}) {
         nodes {
           	name
           	id
