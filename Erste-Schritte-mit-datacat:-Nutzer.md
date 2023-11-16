@@ -20,7 +20,7 @@ Wenn die Kategorie des gesuchten Katalogelementes bekannt ist, kann über das Ha
 Der Menü-Punkt "**Exportieren**" ermöglicht den Export aller Katalog-Elemente der Kategorie "Fachmodell", "Gruppe" und "Klasse". Der Export erfolgt als CSV-Datei.
 
 ## Mitarbeit
-Um neue Katalogelemente zu erstellen oder bestehende zu bearbeiten muss eine Verifizierung des Accounts durch einen Admin durchgeführt werden. Wenden Sie sich dafür bitte an **christian.clemen@htw-dresden.de** oder an **robin.seeling2@htw-dresden.de**.
+Um neue Katalogelemente zu erstellen oder bestehende zu bearbeiten muss eine Verifizierung des Accounts durch einen Admin durchgeführt werden.
 
 Nach erfolgreicher Verifizierung können über den Knopf in der rechten oberen Ecke neue Katalogelemente erstellt werden. Zudem ist es nun möglich jegliche bestehende Elemente anzupassen sowie zu löschen (**Vorsicht**: Nur eigens erstellte Elemente ohne Abhängigkeiten löschen!)
 
