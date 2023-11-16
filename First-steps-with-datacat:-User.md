@@ -20,7 +20,7 @@ The menu item "**Profil bearbeiten**" (edit profile) can be used to adjust the n
 The menu item "**Export**" enables the export of all catalog elements of the category "Subject model", "Group" and "Class". The export is done as a CSV file.
 
 ## Collaboration
-In order to create new catalog items or edit existing ones, account verification must be performed by an admin. For this purpose please contact **christian.clemen@htw-dresden.de** or **robin.seeling2@htw-dresden.de**.
+In order to create new catalog items or edit existing ones, account verification must be performed by an admin.
 
 After successful verification, new catalog elements can be created using the button in the upper right corner. In addition, it is now possible to customize and delete any existing elements (**caution**: delete only custom elements without dependencies!).
 
