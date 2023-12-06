@@ -92,13 +92,13 @@ für die Entwicklung installiert werden muss ebenfalls:
 $ mvn clean install
 ```
 3. bei Bedarf Projekt neu starten (`Strg`+ `Shift` + `P`: _Java: Clean Java Language Server Workspace_)
-4. Konfiguration der `docker-compose.yml`-Datei: Der datacat API Service muss Zugangsdaten für den Admin Account von datacat und für die neo4j-Datenbank erhalten
+4. Konfiguration der `docker-compose.yml`-Datei: Der datacat API Service muss Zugangsdaten für den Admin Account von datacat und für die neo4j-Datenbank erhalten:
 ```shell
 datacat.users.admin.password=
 spring.data.neo4j.username=
 spring.data.neo4j.password=
 ```
-5. Docker Images und Container erstellen
+5. Docker Images und Container erstellen:
 ```shell
 $ docker compose up -d
 ```
