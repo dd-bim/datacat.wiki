@@ -89,7 +89,7 @@ must also be installed for development:
 $ mvn clean install
 ```
 3. restart project if needed (`Ctrl`+ `Shift` + `P`: _Java: Clean Java Language Server Workspace_).
-4. Configuration of the `docker-compose.yml` file: The datacat API Service needs credentials for the admin account of datacat and fo the neo4j databease:
+4. Configuration of the `docker-compose.yml` file: The datacat API Service needs credentials for the admin account of datacat and for the neo4j databease:
 ```shell
 datacat.users.admin.password=
 spring.data.neo4j.username=
