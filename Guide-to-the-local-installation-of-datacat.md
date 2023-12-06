@@ -89,9 +89,15 @@ must also be installed for development:
 $ mvn clean install
 ```
 3. restart project if needed (`Ctrl`+ `Shift` + `P`: _Java: Clean Java Language Server Workspace_).
-4. create Docker images and containers
+4. Configuration of the `docker-compose.yml` file: The datacat API Service needs credentials for the admin account of datacat and fo the neo4j databease:
 ```shell
-$ docker-compose up -d
+datacat.users.admin.password=
+spring.data.neo4j.username=
+spring.data.neo4j.password=
+```
+4. create Docker images and containers:
+```shell
+$ docker compose up -d
 ```
 **possible problems when setting up the project:**
 - mvn not found -> Maven not installed
@@ -104,28 +110,12 @@ $ docker-compose up -d
 ```shell
 $ npm install
 ```
-3. package.json must be changed:
-   - in the scripts section `start`, `build` and `test` must be changed as follows:
-```shell
-"scripts": {
-    "start": "REACT_APP_VERSION=$npm_package_version react-scripts start",
-    "build": { "REACT_APP_VERSION=$npm_package_version react-scripts build",
-    "test": "REACT_APP_VERSION=$npm_package_version react-scripts test",
-```
-to
-```shell
-"scripts": {
-    "start": "react-scripts start --REACT_APP_VERSION=$npm_package_version",
-    "build": "react-scripts build --REACT_APP_VERSION=$npm_package_version",
-    "test": "react-scripts test --REACT_APP_VERSION=$npm_package_version",
-```
-4. in the .env file add the variable `REACT_APP_API=http://localhost:8080/graphql` which controls the connection to the API via port 8080
-5. start the editor
+3. start the editor
 ```shell
 $ npm start
 ```
   
-The login is now functional due to the connection to the API, so you have access to all pages of the editor. The login is done with the username "admin" and the password "s3cret" (can be customized in the `docker-compose.yml` file of the API). 
+The login is now functional due to the connection to the API, so you have access to all pages of the editor. The login is done with the username "admin" and the password customized in the `docker-compose.yml` file. 
 The editor can now be modified during runtime. Saving the changes will update the editor in the browser. To view changes to the API, the Docker container must be restarted.
 
 **possible problems when setting up the project:**
