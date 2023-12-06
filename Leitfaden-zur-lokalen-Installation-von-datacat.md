@@ -92,9 +92,15 @@ für die Entwicklung installiert werden muss ebenfalls:
 $ mvn clean install
 ```
 3. bei Bedarf Projekt neu starten (`Strg`+ `Shift` + `P`: _Java: Clean Java Language Server Workspace_)
-4. Docker Images und Container erstellen
+4. Konfiguration der `docker-compose.yml`-Datei: Der datacat API Service muss Zugangsdaten für den Admin Account von datacat und für die neo4j-Datenbank erhalten
 ```shell
-$ docker-compose up -d
+datacat.users.admin.password=
+spring.data.neo4j.username=
+spring.data.neo4j.password=
+```
+5. Docker Images und Container erstellen
+```shell
+$ docker compose up -d
 ```
 
 **mögliche Probleme beim Einrichten des Projektes:**
@@ -108,28 +114,12 @@ $ docker-compose up -d
 ```shell
 $ npm install
 ```
-3. package.json muss geändert werden:
-   - im abschnitt scripts müssen `start`, `build` und `test` wie folgt geändert werden:
-```shell
-"scripts": {
-    "start": "REACT_APP_VERSION=$npm_package_version react-scripts start",
-    "build": "REACT_APP_VERSION=$npm_package_version react-scripts build",
-    "test": "REACT_APP_VERSION=$npm_package_version react-scripts test",
-```
-zu
-```shell
-"scripts": {
-    "start": "react-scripts start --REACT_APP_VERSION=$npm_package_version",
-    "build": "react-scripts build --REACT_APP_VERSION=$npm_package_version",
-    "test": "react-scripts test --REACT_APP_VERSION=$npm_package_version",
-```
-4. in der .env-Datei wird die Variable `REACT_APP_API=http://localhost:8080/graphql` hinzugefügt, welche die Verbindung zur API über den Port 8080 regelt
-5. starten des Editors
+3. starten des Editors
 ```shell
 $ npm start
 ```
   
-Der Login ist durch die Verbindung zur API nun funktionstüchtig, sodass man auf alle Seiten des Editors Zugriff hat. Der Login erfolgt über den Nutzernamen "admin" und dem Passwort "s3cret" (kann in der `docker-compose.yml`-Datei der API angepasst werden). 
+Der Login ist durch die Verbindung zur API nun funktionstüchtig, sodass man auf alle Seiten des Editors Zugriff hat. Der Login erfolgt über den Nutzernamen "admin" und dem in der `docker-compose.yml`-Datei gesetzten Passwort. 
 Der Editor kann nun währen der Laufzeit verändert werden. Durch Speichern der Änderungen wird der Editor im Browser aktualisiert. Für Anzeige von Änderungen an der API muss der Docker-Container neu gestartet werden.
 
 **mögliche Probleme beim Einrichten des Projektes:**
