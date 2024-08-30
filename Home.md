@@ -23,3 +23,5 @@ English instructions:
 [Data exchange between datacat instances](https://github.com/dd-bim/datacat/wiki/Data-exchange-between-datacat-instances)
 
 [Cronjob: Backups and recovery](https://github.com/dd-bim/datacat/wiki/Cronjob:-Backups-and-recovery)
+
+[Installation on an Ubuntu Server](https://github.com/dd-bim/datacat/wiki/Installation-on-an-Ubuntu-Server)
